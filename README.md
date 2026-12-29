@@ -206,6 +206,16 @@ docker run -d -p 3000:3000 \
   koalasnippets
 ```
 
+### Image Verification
+
+Published images carry a signed [artifact attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations) that binds the digest to this repository and its publish workflow:
+
+```bash
+gh attestation verify oci://ghcr.io/shik3i/koalasnippets:latest -R Shik3i/KoalaSnippets
+```
+
+Images published before the attestation step existed have none.
+
 ### Reverse Proxy (Caddy)
 
 See `Caddyfile.example` for a production-ready Caddy configuration with security headers (CSP, HSTS, X-Content-Type-Options).
